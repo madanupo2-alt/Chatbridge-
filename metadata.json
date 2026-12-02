@@ -1,0 +1,6 @@
+{
+  "name": "Barta Chat",
+  "description": "Real-time WhatsApp-style chat app with Google Sign-In, live typing indicators, online status, photo sharing, dark mode, and instant Bangla-English Gemini translation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

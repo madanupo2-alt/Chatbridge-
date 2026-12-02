@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Barta Chat</string>
+    <string name="sign_in_title">Verify your phone number</string>
+    <string name="sign_in_subtitle">Barta Chat will send a 6-digit SMS code to verify your number.</string>
+    <string name="send_otp_button">Send OTP</string>
+    <string name="verify_otp_button">Verify OTP</string>
+    <string name="otp_title">Enter 6-digit OTP</string>
+    <string name="first_login_title">Complete your profile</string>
+    <string name="first_login_subtitle">Add your name and an optional profile photo so friends can recognize you.</string>
+    <string name="chats_header">Barta Chat</string>
+    <string name="no_chats_title">No conversations yet</string>
+    <string name="no_chats_subtitle">Tap the compose button to start a chat or create a group.</string>
+    <string name="type_message_hint">Message</string>
+    <string name="typing_indicator">typing…</string>
+    <string name="status_online">online</string>
+    <string name="status_offline">offline</string>
+    <string name="translate_button">Translate</string>
+    <string name="translating_label">Translating…</string>
+    <string name="show_original_label">Original</string>
+    <string name="translated_label">Translated</string>
+    <string name="deleted_for_everyone">This message was deleted</string>
+    <string name="default_about">Hey there! I am using Barta Chat.</string>
+    <string name="profile_title">Profile</string>
+    <string name="create_group_title">New Group</string>
+    <string name="search_messages_hint">Search in chat…</string>
+</resources>

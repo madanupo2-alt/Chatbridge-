@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private authenticated user profile including phone/email PII and profile settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Display name shown in profile." },
+        "phoneNumber": { "type": "string", "description": "Verified E.164 phone number (PII)." },
+        "email": { "type": "string", "description": "Optional user email address (PII)." },
+        "photoUrl": { "type": "string", "description": "Optional external profile photo URL." },
+        "avatarBase64": { "type": "string", "description": "Optional custom profile photo encoded in Base64." },
+        "about": { "type": "string", "description": "User bio/about status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "about", "createdAt", "updatedAt"]
+    },
+    "DirectoryEntry": {
+      "title": "DirectoryEntry",
+      "description": "Public chat contact entry with online presence, avatar, about status, and no PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public chat display name." },
+        "photoUrl": { "type": "string", "description": "Optional Google avatar URL." },
+        "avatarBase64": { "type": "string", "description": "Optional custom avatar Base64." },
+        "about": { "type": "string", "description": "Public about status." },
+        "discoverable": { "type": "boolean", "description": "Whether user appears in chat directory." },
+        "online": { "type": "boolean", "description": "Real-time online presence status." },
+        "lastSeen": { "type": "string", "format": "date-time", "description": "Server timestamp of last activity." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "about", "discoverable", "online", "lastSeen", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "One-on-one, self, or group chat room metadata with typing indicator state.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Bounded list of 1 to 25 participant UIDs." },
+        "participantNames": { "type": "object", "description": "Map of UID to display name." },
+        "participantPhotos": { "type": "object", "description": "Optional map of UID to photo URL or Base64." },
+        "groupChat": { "type": "boolean", "description": "True if this is a group conversation." },
+        "groupName": { "type": "string", "description": "Optional group title." },
+        "groupPhotoBase64": { "type": "string", "description": "Optional compressed group avatar in Base64." },
+        "adminUids": { "type": "array", "description": "List of group admin UIDs." },
+        "lastMessageText": { "type": "string", "description": "Preview of the latest message." },
+        "lastMessageSenderId": { "type": "string", "description": "UID of the sender of the latest message." },
+        "lastMessageAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest message." },
+        "typingUids": { "type": "array", "description": "Bounded list of UIDs currently typing." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "memberUids",
+        "participantNames",
+        "groupChat",
+        "adminUids",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageAt",
+        "typingUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text or image message with read receipts, reply metadata, emoji reactions, and deletion support.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "description": "Parent chat room ID." },
+        "senderId": { "type": "string", "description": "UID of message author." },
+        "senderName": { "type": "string", "description": "Display name of sender." },
+        "memberUids": { "type": "array", "description": "Denormalized member UIDs from parent chat." },
+        "text": { "type": "string", "description": "Message body or optional caption." },
+        "imageBase64": { "type": "string", "description": "Optional compressed JPEG image encoded in Base64." },
+        "messageType": { "type": "string", "enum": ["text", "image"], "description": "Message kind." },
+        "replyToMessageId": { "type": "string", "description": "Optional ID of quoted message." },
+        "replyToSenderName": { "type": "string", "description": "Optional sender name of quoted message." },
+        "replyToText": { "type": "string", "description": "Optional snippet of quoted message." },
+        "deliveredTo": { "type": "array", "description": "UIDs that have received the message." },
+        "readBy": { "type": "array", "description": "UIDs that have seen the message." },
+        "reactions": { "type": "object", "description": "Map of UID to emoji reaction." },
+        "deletedFor": { "type": "array", "description": "UIDs that deleted this message for themselves." },
+        "deletedForEveryone": { "type": "boolean", "description": "True if sender deleted message for all participants." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when sent." }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "senderName",
+        "memberUids",
+        "text",
+        "messageType",
+        "deliveredTo",
+        "readBy",
+        "reactions",
+        "deletedFor",
+        "deletedForEveryone",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private user profile documents isolated by userId."
+    },
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryEntry" },
+      "description": "Public non-PII presence, about status, and chat contact directory."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Real-time 1-on-1 and group chat rooms scoped to memberUids."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages scoped by denormalized memberUids."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-chatbrid-aec51973-1c60-42fb-aa0e-c8b87cd7af05</string>
+    <string name="recaptcha_site_key" translatable="false">6LcSYjsuAAAAAMMRXCPyuFlRFwoXtZ3ZneeZVj_q</string>
+</resources>
