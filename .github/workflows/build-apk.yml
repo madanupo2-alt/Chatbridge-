@@ -19,9 +19,6 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Gradle
-        uses: actions/setup-gradle@v5
-
       - name: Build Debug APK
         run: gradle assembleDebug
 
